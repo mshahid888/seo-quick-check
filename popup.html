@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEO Quick Check</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    width: 380px;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 13px;
+    color: #1f2937;
+    background: #ffffff;
+  }
+  header {
+    background: #4f46e5;
+    color: #ffffff;
+    padding: 12px 16px;
+  }
+  header h1 { font-size: 15px; margin: 0; }
+  header p { font-size: 11px; margin: 2px 0 0; opacity: 0.85; }
+  main { padding: 12px 16px 16px; }
+  #status { color: #6b7280; }
+  #status.error { color: #b91c1c; }
+  .score-box { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .score-num {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700; color: #ffffff; background: #4f46e5;
+    flex-shrink: 0;
+  }
+  .score-num.good { background: #15803d; }
+  .score-num.ok { background: #b45309; }
+  .score-num.bad { background: #b91c1c; }
+  .score-bar { flex: 1; height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+  .score-fill { height: 100%; background: #4f46e5; width: 0; }
+  .score-label { font-size: 12px; color: #6b7280; margin-top: 4px; }
+  .checks { list-style: none; margin: 0 0 12px; padding: 0; }
+  .checks li {
+    display: flex; justify-content: space-between; gap: 8px;
+    padding: 7px 0; border-bottom: 1px solid #f3f4f6;
+  }
+  .checks li:last-child { border-bottom: none; }
+  .checks .lbl { font-weight: 600; }
+  .checks .det { color: #6b7280; font-size: 12px; }
+  .badge { font-weight: 700; white-space: nowrap; }
+  .badge.pass { color: #15803d; }
+  .badge.warn { color: #b45309; }
+  .badge.fail { color: #b91c1c; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #6b7280; margin: 14px 0 6px; }
+  .kv { display: grid; grid-template-columns: 1fr auto; row-gap: 4px; font-size: 13px; }
+  .kv dt { color: #6b7280; }
+  .kv dd { margin: 0; text-align: right; font-weight: 600; }
+  .text-block {
+    background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px;
+    padding: 8px; margin: 4px 0 8px; font-size: 12px; word-break: break-word;
+  }
+  footer {
+    border-top: 1px solid #e5e7eb; padding: 10px 16px 12px;
+    font-size: 12px; color: #6b7280; text-align: center;
+  }
+  footer a { color: #4f46e5; font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SEO Quick Check</h1>
+  <p>On-page SEO at a glance — analysed locally, nothing leaves your browser.</p>
+</header>
+<main>
+  <p id="status">Analysing this page…</p>
+
+  <div id="results" class="hidden">
+    <div class="score-box">
+      <div id="scoreNum" class="score-num">–</div>
+      <div style="flex:1">
+        <div class="score-bar"><div id="scoreFill" class="score-fill"></div></div>
+        <div id="scoreLabel" class="score-label"></div>
+      </div>
+    </div>
+
+    <h2>Checks</h2>
+    <ul id="checkList" class="checks"></ul>
+
+    <h2>Details</h2>
+    <div class="kv">
+      <dt>Word count</dt><dd id="wordCount">–</dd>
+      <dt>Internal links</dt><dd id="internalLinks">–</dd>
+      <dt>External links</dt><dd id="externalLinks">–</dd>
+      <dt>Images</dt><dd id="imageCount">–</dd>
+    </div>
+
+    <h2>Title</h2>
+    <div id="titleText" class="text-block">–</div>
+
+    <h2>Meta description</h2>
+    <div id="metaText" class="text-block">–</div>
+
+    <h2>H1 headings</h2>
+    <div id="h1Text" class="text-block">–</div>
+  </div>
+</main>
+<footer>
+  Need help with SEO?
+  <a href="https://digitalwerkk.de" target="_blank" rel="noopener">Visit digitalwerkk.de</a>
+</footer>
+<script src="popup.js"></script>
+</body>
+</html>

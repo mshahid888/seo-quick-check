@@ -1,0 +1,4 @@
+# Generated extension icons (binary PNGs) — created locally by running
+# `python3 icons/generate_icons.py`. Not committed: the GitHub file API
+# used for uploads cannot store binary files.
+icons/*.png
